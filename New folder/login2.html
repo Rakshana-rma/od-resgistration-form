@@ -1,0 +1,93 @@
+<html>
+
+<head>
+  <title> login </title>
+  <style>
+    .approve{
+      background-color: green;
+    }
+    .reject{
+      background-color: red;
+    }
+  </style>
+</head>
+
+<body style="background-image: url(nec3);background-repeat: no-repeat;background-size: cover;">
+  <div>
+    <center>
+      <h2>login portal</h2>
+    </center>
+  </div>
+
+  <div>
+    <h1>staff login</h1>
+    <h2 style="color: rgb(10, 10, 10);font-style: oblique;">Name: <input type="text" name="name"></h2>
+    
+    
+    
+    <label for="department" style="font-size: 20px;">Choose the department:</label>
+    <select name="department" id="department">
+      <option value="b.tech.Agri">b.tech.Agri</option>
+      <option value="AIDS">AIDS</option>
+      <option value="CSE">CSE</option>
+      <option value="IOT">IOT</option>
+      <option value="b.tech.AI ML">b.tech.AI ML</option>
+      <option value="EEE">EEE</option>
+      <option value="ECE">ECE</option>
+      <option value="CIVIL">CIVIL</option>
+    </select>
+  </div>
+
+  <h1>Staff Login Page</h1>
+  <h2>Students Who Applied for OD</h2>
+
+  <table border="2">
+    <thead>
+        <tr>
+            <th>Register No.</th>
+            <th>Student Name</th>
+            <th>OD Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>101</td>
+            <td>Arun</td>
+            <td>22-10-2026</td>
+            <td>College Event</td>
+            <td>
+                <span id="status1" class="pending">Pending</span>
+                <br>
+                <button class="approve" onclick="application('status1', 'Approved')">Approve</button>
+                <button class="reject" onclick="application('status1', 'Rejected')">Reject</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Priya</td>
+            <td>23-10-2026</td>
+            <td>Sports Event</td>
+            <td>
+                <span id="status2" class="pending">Pending</span>
+                <br>
+                <button class="approve" onclick="application('status2', 'Approved')">Approve</button>
+                <button class="reject" onclick="application('status2', 'Rejected')">Reject</button>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function application(id, status) {
+        const statusElement = document.getElementById(id);
+        statusElement.textContent = status;
+        statusElement.className = status === "Approved" ? "approved" : "rejected";
+    }
+  </script>
+
+</body>
+</html>
